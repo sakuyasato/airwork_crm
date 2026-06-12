@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airワーク 有料配信 案内メール パターン集</title>
+<style>
+  :root{
+    --blue:#2AA3D6;        /* ブランド水色（濃） */
+    --blue-light:#41B6E6;  /* ブランド水色 */
+    --blue-bg:#EAF7FC;     /* 薄い水色 */
+    --orange:#F2640B;      /* CTAオレンジ */
+    --green:#2e9e6b;       /* お役立ち通信 */
+    --green-bg:#e9f7ef;
+    --purple:#7c3aed;      /* エンゲージメント */
+    --purple-bg:#f3edfe;
+    --ink:#2b2b2b;
+    --sub:#5f6368;
+    --line:#e7ebef;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    background:#0e1b22;color:var(--ink);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .slide{
+    display:none;
+    width:min(96vw, 170.6vh);
+    aspect-ratio:16/9;
+    background:var(--bg);
+    border-radius:16px;
+    box-shadow:0 20px 60px rgba(0,0,0,.45);
+    padding:4% 4.5%;
+    position:relative;
+    flex-direction:column;
+  }
+  .slide.active{display:flex;}
+
+  .eyebrow{color:var(--blue);font-weight:800;font-size:1.05vw;letter-spacing:.06em;margin-bottom:.5em;}
+  h1.title{font-size:2.5vw;line-height:1.25;font-weight:800;}
+  .subtitle{color:var(--blue);font-weight:700;font-size:1.3vw;margin-top:.7em;}
+  hr.rule{border:none;border-top:3px solid var(--blue-light);margin:1.1em 0 1.3em;}
+
+  .lead{
+    background:var(--blue-bg);border-left:5px solid var(--blue);
+    border-radius:10px;padding:1.4% 1.8%;font-size:1.12vw;line-height:1.7;
+  }
+  .lead b{color:var(--blue);}
+
+  .cards{display:flex;gap:1.3%;margin-top:1.2em;}
+  .card{
+    flex:1;border:1.5px solid var(--line);border-radius:12px;
+    padding:1.5%;font-size:1vw;line-height:1.55;background:#fff;
+    box-shadow:0 6px 18px rgba(65,182,230,.07);
+  }
+  .card .tag{display:inline-block;font-size:.78vw;font-weight:700;color:var(--blue);
+    background:var(--blue-bg);border-radius:20px;padding:.25em .9em;margin-bottom:.6em;}
+  .card h3{font-size:1.15vw;margin-bottom:.45em;line-height:1.35;}
+  .card .desc{color:var(--sub);font-size:.92vw;}
+
+  .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1%;margin-top:1em;}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1%;margin-top:1em;}
+
+  .band{background:var(--orange);color:#fff;border-radius:14px;text-align:center;padding:1.5% 2%;margin-top:1.3em;}
+  .band .big{font-size:1.7vw;font-weight:800;}
+  .band .small{font-size:.95vw;opacity:.95;margin-top:.35em;}
+
+  ul.points{list-style:none;margin-top:.8em;}
+  ul.points li{font-size:1.08vw;line-height:1.85;padding-left:1.3em;position:relative;}
+  ul.points li::before{content:"●";color:var(--blue-light);font-size:.7em;position:absolute;left:0;top:.45em;}
+
+  /* グループ見出し色 */
+  .g-blue .tag{color:var(--blue);background:var(--blue-bg);}
+  .g-green .tag{color:var(--green);background:var(--green-bg);}
+  .g-green{border-color:#cdeeda;}
+  .g-purple .tag{color:var(--purple);background:var(--purple-bg);}
+  .g-purple{border-color:#e4d8fb;}
+
+  /* 表紙 */
+  .slide.cover{align-items:center;justify-content:center;text-align:center;}
+  .slide.cover h1{font-size:3.2vw;}
+  .logo-pill{display:inline-block;background:var(--blue-light);color:#fff;font-weight:800;
+    font-size:1.1vw;padding:.45em 1.2em;border-radius:30px;letter-spacing:.05em;}
+
+  .footer{position:absolute;left:4.5%;right:4.5%;bottom:2.3%;font-size:.78vw;color:var(--sub);
+    border-top:1px solid var(--line);padding-top:.55em;}
+  .pagenum{position:absolute;top:4%;right:4.5%;font-size:.82vw;color:var(--sub);font-weight:700;}
+
+  /* CTA色サンプル */
+  .swatch{display:inline-flex;align-items:center;gap:.5em;font-size:1vw;font-weight:700;
+    color:#fff;border-radius:26px;padding:.6em 1.4em;}
+
+  .nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+    display:flex;gap:10px;align-items:center;color:#fff;font-size:14px;z-index:10;}
+  .nav button{background:rgba(255,255,255,.16);border:none;color:#fff;
+    width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;}
+  .nav button:hover{background:rgba(255,255,255,.32);}
+</style>
+</head>
+<body>
+
+<!-- 1. 表紙 -->
+<section class="slide cover active">
+  <div class="logo-pill">Airワーク 採用管理</div>
+  <h1 class="title" style="margin-top:.6em;">有料配信 案内メール<br>パターン集</h1>
+  <p class="subtitle" style="margin-top:.9em;">「誰に・どう刺すか」で 10 パターンを作り分け</p>
+  <p style="color:var(--sub);font-size:1vw;margin-top:1.2em;">2026-06-12 ／ CRM / マーケ ／ 提案資料</p>
+</section>
+
+<!-- 2. 背景・目的 -->
+<section class="slide">
+  <span class="pagenum">2 / 8</span>
+  <div class="eyebrow">背景と目的</div>
+  <h1 class="title">なぜ「1通」でなく「パターン集」なのか</h1>
+  <div class="subtitle">相手の状況で刺さるメッセージは違う</div>
+  <hr class="rule">
+  <div class="lead">
+    有料配信を案内するメールは、<b>「自分で設定したい人」「プロに任せたい人」「まだ検討前の人」</b>で響く内容が違います。<br>
+    そこで <b>訴求の切り口を変えた複数パターン</b>を用意し、配信先に合わせて出し分け・ABテストできるようにしました。
+  </div>
+  <div class="cards">
+    <div class="card"><div class="tag">課題</div><h3>1通では刺さらない</h3><div class="desc">検討段階も、設定の得意・不得意もバラバラ。共通メッセージだと反応が薄い。</div></div>
+    <div class="card"><div class="tag">打ち手</div><h3>切り口で作り分け</h3><div class="desc">訴求パターン／お役立ち通信など、目的別に複数案を用意。</div></div>
+    <div class="card g-purple"><div class="tag">ねらい</div><h3>出し分け・検証</h3><div class="desc">配信先に合わせて選び、開封・クリックを比較して勝ちパターンを見つける。</div></div>
+  </div>
+  <div class="footer">Airワーク 有料配信 案内メール パターン集 ／ 2026-06-12</div>
+</section>
+
+<!-- 3. 全体像 -->
+<section class="slide">
+  <span class="pagenum">3 / 8</span>
+  <div class="eyebrow">全体像</div>
+  <h1 class="title">10 パターンを 4 グループに整理</h1>
+  <div class="subtitle">「体験デモ」＋ 3 つの訴求方向</div>
+  <hr class="rule">
+  <div class="grid4">
+    <div class="card g-blue"><div class="tag">体験デモ</div><h3>受信トレイ → 開封の体験</h3><div class="desc">Gmailでの見え方を確認する体験デモ（1種）</div></div>
+    <div class="card g-blue"><div class="tag">訴求パターン</div><h3>「どう始めるか」を提案</h3><div class="desc">標準版・電話サポート・自分で設定・両方提示（5種）</div></div>
+    <div class="card g-green"><div class="tag">お役立ち通信</div><h3>価値提供でファンに</h3><div class="desc">ニュース・AI Tips・診断チェックリスト（3種）</div></div>
+    <div class="card g-purple"><div class="tag">エンゲージメント</div><h3>お客様の声で後押し</h3><div class="desc">サクセスストーリー（1種）</div></div>
+  </div>
+  <div class="band"><div class="big">売り込み型 と 価値提供型 を両輪で</div>
+    <div class="small">いきなり売り込むだけでなく、役に立つ情報で信頼を貯めてから案内する設計</div></div>
+  <div class="footer">Airワーク 有料配信 案内メール パターン集 ／ 2026-06-12</div>
+</section>
+
+<!-- 4. 訴求パターン -->
+<section class="slide">
+  <span class="pagenum">4 / 8</span>
+  <div class="eyebrow">グループ① 訴求パターン</div>
+  <h1 class="title">「どう始めるか」を相手に合わせて提案</h1>
+  <div class="subtitle">設定の不安・始め方の好みに寄り添う</div>
+  <hr class="rule">
+  <div class="grid4">
+    <div class="card g-blue"><div class="tag">標準版</div><h3>有料広告案内メール</h3><div class="desc">有料配信を案内する標準デザインのベース。</div></div>
+    <div class="card g-blue"><div class="tag">パターン①</div><h3>電話サポート訴求</h3><div class="desc">「設定も予算もプロがサポート」。CTA＝電話サポート。はじめてでも安心を後押し。</div></div>
+    <div class="card g-blue"><div class="tag">パターン②</div><h3>かんたん設定 訴求</h3><div class="desc">「自分でかんたんに」。3ステップ＋FAQ＋予算ツール。CTA＝ログインして設定。</div></div>
+    <div class="card g-blue"><div class="tag">両方①／②</div><h3>両方選べる提示</h3><div class="desc">「自分で」と「サポート」を二択／始め方＋専任サポートで併記。</div></div>
+  </div>
+  <div class="lead" style="margin-top:1.1em;">
+    ポイントは <b>「自走したい人」と「任せたい人」の両方を取りこぼさない</b>こと。同じ商品でも、入口の見せ方を変えています。
+  </div>
+  <div class="footer">Airワーク 有料配信 案内メール パターン集 ／ 2026-06-12</div>
+</section>
+
+<!-- 5. お役立ち通信 -->
+<section class="slide">
+  <span class="pagenum">5 / 8</span>
+  <div class="eyebrow">グループ② お役立ち通信</div>
+  <h1 class="title">売り込まず、まず役に立つ</h1>
+  <div class="subtitle">価値提供で開封・信頼を貯めてから案内</div>
+  <hr class="rule">
+  <div class="grid3">
+    <div class="card g-green"><div class="tag">採用ニュース型</div><h3>旬のニュースでフック</h3><div class="desc">初任給・相場など旬の話題で開封を促し、実務Tipsを提供。最後に“露出を増やす”を軽く。</div></div>
+    <div class="card g-green"><div class="tag">AI Tips</div><h3>AIで求人原稿を改善</h3><div class="desc">コピペで使えるプロンプト＋Before/After＋書き方のコツ。CTA＝求人を編集する。</div></div>
+    <div class="card g-green"><div class="tag">診断</div><h3>応募が来ない原因チェック</h3><div class="desc">①原稿②条件③露出をセルフ診断。③露出不足の文脈でのみ有料配信を自然提示。</div></div>
+  </div>
+  <div class="lead" style="margin-top:1.1em;">
+    狙いは <b>「この会社のメールは役に立つ」と思ってもらう</b>こと（goodwillを貯める）。<br>有料配信の案内は<b>自然な文脈の中でだけ</b>、押し付けずに置きます。
+  </div>
+  <div class="footer">Airワーク 有料配信 案内メール パターン集 ／ 2026-06-12</div>
+</section>
+
+<!-- 6. エンゲージメント -->
+<section class="slide">
+  <span class="pagenum">6 / 8</span>
+  <div class="eyebrow">グループ③ エンゲージメント</div>
+  <h1 class="title">お客様の声で「自分ごと」にする</h1>
+  <div class="subtitle">サクセスストーリー（導入事例）</div>
+  <hr class="rule">
+  <div class="cards">
+    <div class="card g-purple" style="flex:1.3;">
+      <div class="tag">サクセスストーリー</div>
+      <h3>成果が出た企業の声を、写真＋実績＋コメントで紹介</h3>
+      <div class="desc" style="margin-top:.5em;">「有料広告を使ってみる」へ自然に案内。第三者の実例は、自分で語るより信頼されやすい。</div>
+    </div>
+    <div class="card" style="border-color:#e4d8fb;background:#faf7ff;">
+      <div class="tag" style="color:var(--purple);background:var(--purple-bg);">今後やりたいこと</div>
+      <h3>業種に合わせた事例の出し分け</h3>
+      <div class="desc">配信先の求人カテゴリー（業種・職種）に近い事例を出し、より「自分ごと」として刺さるようにしたい。</div>
+    </div>
+  </div>
+  <div class="band" style="background:var(--purple);"><div class="big">「似た会社が成功している」が一番効く</div>
+    <div class="small">業種マッチで事例を出し分けると、説得力がさらに上がる</div></div>
+  <div class="footer">Airワーク 有料配信 案内メール パターン集 ／ 2026-06-12</div>
+</section>
+
+<!-- 7. デザインの工夫 -->
+<section class="slide">
+  <span class="pagenum">7 / 8</span>
+  <div class="eyebrow">デザインの工夫</div>
+  <h1 class="title">「押す場所」と「ブランド」を一目で</h1>
+  <div class="subtitle">色のルールで迷わせない</div>
+  <hr class="rule">
+  <div class="cards">
+    <div class="card"><h3 style="color:var(--orange);">CTA = オレンジ</h3>
+      <div class="desc">行動してほしいボタンは必ずオレンジ。<br>「押す場所はここ」を一目で伝える。</div>
+      <div style="margin-top:.9em;"><span class="swatch" style="background:var(--orange);">プレビューを見る</span></div>
+      <div class="desc" style="margin-top:.6em;color:#9aa0a6;">#F2640B</div>
+    </div>
+    <div class="card"><h3 style="color:var(--blue);">ブランド = 水色</h3>
+      <div class="desc">見出し・アクセントは Airワークの水色で統一。<br>安心感とブランドらしさを担保。</div>
+      <div style="margin-top:.9em;"><span class="swatch" style="background:var(--blue-light);">Airワーク 採用管理</span></div>
+      <div class="desc" style="margin-top:.6em;color:#9aa0a6;">#41B6E6 / #2AA3D6</div>
+    </div>
+    <div class="card"><h3>役割で色分け</h3>
+      <ul class="points" style="font-size:.95vw;">
+        <li><b style="color:var(--blue);">水色</b>：訴求パターン</li>
+        <li><b style="color:var(--green);">緑</b>：お役立ち通信</li>
+        <li><b style="color:var(--purple);">紫</b>：エンゲージメント</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer">※ 電話番号・一部の数値・注釈は仮（要差し替え）。Airワーク 有料配信 案内メール パターン集</div>
+</section>
+
+<!-- 8. まとめ -->
+<section class="slide cover">
+  <div class="logo-pill" style="background:var(--orange);">次のアクション</div>
+  <h1 class="title" style="margin-top:.6em;">出して、比べて、<br>勝ちパターンを残す。</h1>
+  <ul class="points" style="text-align:left;display:inline-block;margin-top:1.2em;">
+    <li>まず <b>2〜3 パターン</b>を配信先で出し分けてテスト</li>
+    <li>開封・クリックで <b>反応を比較</b></li>
+    <li>勝ったパターンを<b>標準化</b>し、事例の業種出し分けへ</li>
+  </ul>
+  <p style="color:var(--sub);font-size:.95vw;margin-top:1.4em;">ご意見・追加したいパターンがあれば、ここで一緒に決めましょう。</p>
+</section>
+
+<div class="nav">
+  <button onclick="go(-1)">‹</button>
+  <span id="counter">1 / 8</span>
+  <button onclick="go(1)">›</button>
+</div>
+
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function show(n){
+    slides[i].classList.remove('active');
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides[i].classList.add('active');
+    document.getElementById('counter').textContent=(i+1)+' / '+slides.length;
+  }
+  function go(d){show(i+d);}
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key===' ')go(1);
+    if(e.key==='ArrowLeft')go(-1);
+  });
+</script>
+</body>
+</html>
